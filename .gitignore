@@ -1,0 +1,4 @@
+# gerado pelo notebook a cada execução (arquivos diários + banco)
+data/
+__pycache__/
+.ipynb_checkpoints/
