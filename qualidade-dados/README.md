@@ -1,7 +1,7 @@
 # SQL na Prática — Saúde dos Dados
 
 Material da aula prática de **SQL** do canal **Debs B**, a continuação de *Banco de Dados e
-SQL* (repositório [aula-sql](https://github.com/debs-b/aula-sql)). Lá aprendemos a escrever consultas; aqui usamos as mesmas ferramentas (`GROUP BY`,
+SQL* (a [aula 1](../README.md), na raiz deste repositório). Lá aprendemos a escrever consultas; aqui usamos as mesmas ferramentas (`GROUP BY`,
 `JOIN`, CTE, `CASE WHEN`, funções de janela) para responder a uma pergunta que todo time de
 dados escuta um dia: **"esse número está certo?"**
 
@@ -17,7 +17,9 @@ mil corridas reais dos táxis verdes de Nova York em dezembro de 2016, publicada
 
 Duração: cerca de 1h30, com quatro exercícios.
 
-## Estrutura do repositório
+## Estrutura da pasta
+
+Todos os arquivos desta aula ficam em `qualidade-dados/`:
 
 | Arquivo | O que é |
 |---|---|
@@ -28,19 +30,21 @@ Duração: cerca de 1h30, com quatro exercícios.
 
 ## Como usar (VSCode)
 
+Na raiz do repositório:
+
 ```bash
-pip install -r requirements.txt
+pip install -r qualidade-dados/requirements.txt
 ```
 
-1. Abra a pasta do repositório no VSCode e aceite as extensões recomendadas (Python,
-   Jupyter e Rainbow CSV, para ler os arquivos diários).
-2. Abra `qualidade_dados_aula.ipynb`, escolha o kernel do Python onde instalou os pacotes e
-   rode célula por célula.
+1. Abra a pasta do repositório (`aula-sql`) no VSCode e aceite as extensões recomendadas
+   (Python, Jupyter e Rainbow CSV, para ler os arquivos diários).
+2. Abra `qualidade-dados/qualidade_dados_aula.ipynb`, escolha o kernel do Python onde
+   instalou os pacotes e rode célula por célula.
 
 Nenhum dado fica no repositório. Na primeira execução, o notebook baixa o dataset do OpenML
-(uns 6 MB, cerca de um minuto; depois fica em cache) e cria a pasta `data/` com os arquivos
-diários (`data/deliveries/`) e o banco (`data/warehouse.duckdb`). A pasta é recriada a cada
-execução e fica fora do git.
+(uns 6 MB, cerca de um minuto; depois fica em cache) e cria a pasta `qualidade-dados/data/`
+com os arquivos diários (`data/deliveries/`) e o banco (`data/warehouse.duckdb`). A pasta é
+recriada a cada execução e fica fora do git.
 
 ## O banco: DuckDB
 

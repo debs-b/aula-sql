@@ -41,8 +41,12 @@ WHERE e.employee_id IS NULL;
 -- Q3. (Médio - Estilo Meta/Facebook) Self-Join Clássico
 -- Pergunta: Escreva uma query para encontrar funcionários que ganham 
 -- um salário MAIOR do que o de seus gerentes diretos.
+-- Resultado esperado: NENHUMA linha. Nesta empresa, ninguém ganha mais
+-- do que o próprio gerente.
 -- ---------------------------------------------------------
 -- Explicação: Uma das perguntas mais frequentes. Exige juntar a tabela de funcionários com ela mesma (Self Join).
+-- Resultado vazio também é resposta! Para conferir se a sua query funciona,
+-- troque o > por < e veja aparecerem os 20 pares funcionário/gerente.
 /* SUA RESPOSTA AQUI */
 
 -- SOLUÇÃO:
@@ -95,6 +99,9 @@ HAVING SUM(e.salary) > 300000;
 -- ---------------------------------------------------------
 -- Explicação: Pergunta "Final Boss" de SQL. Você DEVE usar DENSE_RANK(). 
 -- GROUP BY não funciona aqui porque queremos manter os nomes dos funcionários.
+-- Nesta base não há salários empatados dentro de um mesmo departamento, então
+-- DENSE_RANK(), RANK() e ROW_NUMBER() devolvem as mesmas 13 linhas. Em uma
+-- entrevista, espere a pergunta seguinte: "e se dois salários empatarem?"
 /* SUA RESPOSTA AQUI */
 
 -- SOLUÇÃO:
@@ -116,8 +123,12 @@ WHERE rank <= 3;
 -- Q7. (Difícil - Estilo Netflix) Proporção Total (Métricas Analíticas)
 -- Pergunta: Calcule qual porcentagem da folha de pagamento total da empresa 
 -- cada departamento consome.
+-- Resultado esperado: 5 departamentos que somam 96,34%, e não 100%.
 -- ---------------------------------------------------------
 -- Explicação: Exige calcular um total global e cruzá-lo com um total agrupado.
+-- Os 3,66% que faltam são da Uma Lopez ($100.000), contratada sem departamento:
+-- o JOIN com departments descarta a linha dela, mas o salário dela entra no
+-- total da empresa (CompanyTotal).
 /* SUA RESPOSTA AQUI */
 
 -- SOLUÇÃO:
